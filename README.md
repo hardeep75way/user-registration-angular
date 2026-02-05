@@ -1,59 +1,75 @@
-# AuthApp
+# Angular Authentication Project
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.2.
+This project is a practice application for learning Angular 19+, Routing, and Reactive Forms. It features a modern UI built with Tailwind CSS and implements a multi-step registration flow.
 
-## Development server
+## Features
 
-To start a local development server, run:
+-   **User Registration**:
+    -   **Multi-step Form**: Split into Personal Details and Account Details.
+    -   **State Persistence**: Data is preserved between steps using a `RegisterStateService` (Signals-based).
+    -   **Validation**: 
+        -   Required fields
+        -   Email format
+        -   Minimum length (Password)
+        -   Age restriction (18+)
+        -   Password matching
+-   **User Login**:
+    -   Simple reactive form with basic validation.
+-   **Routing**:
+    -   Child routes for registration steps (`/auth/register/personal`, `/auth/register/account`).
+    -   Navigation guards (implicit via router links).
+-   **UI/UX**:
+    -   **Tailwind CSS**: Modern, clean design with floating label effects and focus rings.
+    -   **Responsive**: Mobile-friendly layout.
+    -   **Feedback**: Visual error states and messages.
 
-```bash
-ng serve
+## Tech Stack
+
+-   **Framework**: Angular 19+
+-   **State Management**: Angular Signals (`RegisterStateService`)
+-   **Styling**: Tailwind CSS (v4)
+-   **Forms**: Reactive Forms
+
+## Getting Started
+
+### Prerequisites
+
+-   Node.js (LTS version recommended)
+-   npm
+
+### Installation
+
+1.  Clone the repository:
+    ```bash
+    git clone https://github.com/hardeep75way/user-registration-angular.git
+    cd user-registration-angular
+    ```
+
+2.  Install dependencies:
+    ```bash
+    npm install
+    ```
+
+### Development Server
+
+Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+## Project Structure
+
+```
+src/app/
+├── auth/
+│   ├── login/          # Login component
+│   └── register/       # Register parent component
+│       ├── step-personal/ # Step 1: Name, Age
+│       ├── step-account/  # Step 2: Email, Password
+│       └── validators/    # Custom validators
+├── services/
+│   └── registe-state.service.ts # Signals store for form state
+└── app.routes.ts       # Routing configuration
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Refactoring Notes
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+-   Templates for `Login`, `StepPersonal`, and `StepAccount` have been extracted to separate HTML files for better maintainability.
+-   `RegisterStateService` handles data passing between sibling routes in the registration flow.
